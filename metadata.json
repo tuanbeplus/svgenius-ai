@@ -1,0 +1,5 @@
+{
+  "name": "SVGenius AI",
+  "description": "Generate custom SVG icons using Gemini AI with specific styles, colors, and sizes.",
+  "requestFramePermissions": []
+}
