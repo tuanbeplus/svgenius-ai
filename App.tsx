@@ -9,6 +9,7 @@ import { IconSettings, IconStyle, GeneratedIcon } from './types';
 import { generateIcons } from './services/geminiService';
 import { checkRateLimit, incrementUsage, getRemainingRequests, getTimeUntilReset, DAILY_LIMIT } from './services/rateLimitService';
 import { Layers } from 'lucide-react';
+import Lenis from 'lenis';
 
 const App: React.FC = () => {
   const [settings, setSettings] = useState<IconSettings>({
@@ -18,7 +19,24 @@ const App: React.FC = () => {
     color: '#FFFFFF', 
   });
 
-  const [results, setResults] = useState<GeneratedIcon[]>([]);
+  const [results, setResults] = useState<GeneratedIcon[]>(() => {
+    // Load saved results from localStorage on init
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('svgenius_last_result');
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  });
+  
+  const [favorites, setFavorites] = useState<GeneratedIcon[]>(() => {
+    // Load favorites from localStorage
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('svgenius_favorites');
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  });
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [remainingRequests, setRemainingRequests] = useState(DAILY_LIMIT);
@@ -26,7 +44,57 @@ const App: React.FC = () => {
   // Update remaining requests on component mount
   useEffect(() => {
     setRemainingRequests(getRemainingRequests());
+
+    // Initialize Lenis smooth scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+    });
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
   }, []);
+
+  // Save results to localStorage whenever they change
+  useEffect(() => {
+    if (results.length > 0) {
+      localStorage.setItem('svgenius_last_result', JSON.stringify(results));
+    }
+  }, [results]);
+
+  // Save favorites to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('svgenius_favorites', JSON.stringify(favorites));
+  }, [favorites]);
+
+  const handleUpdateIcon = (id: string, newSvgContent: string) => {
+    setResults(prevResults => prevResults.map(icon => 
+      icon.id === id ? { ...icon, svgContent: newSvgContent } : icon
+    ));
+  };
+
+  const handleToggleFavorite = (icon: GeneratedIcon) => {
+    setFavorites(prev => {
+      const exists = prev.some(fav => fav.svgContent === icon.svgContent);
+      if (exists) {
+        return prev.filter(fav => fav.svgContent !== icon.svgContent);
+      } else {
+        // Create a unique favorite entry
+        return [...prev, { ...icon, id: `${icon.id}-fav-${Date.now()}` }];
+      }
+    });
+  };
 
   const handleGenerate = async () => {
     if (!settings.prompt.trim()) return;
@@ -134,7 +202,13 @@ const App: React.FC = () => {
             {!isGenerating && results.length > 0 && (
               <div className="flex flex-col gap-6">
               {results.map((icon) => (
-                  <IconCard key={icon.id} icon={icon} />
+                  <IconCard 
+                    key={icon.id} 
+                    icon={icon} 
+                    onUpdate={(newContent) => handleUpdateIcon(icon.id, newContent)}
+                    isFavorite={favorites.some(fav => fav.svgContent === icon.svgContent)}
+                    onToggleFavorite={() => handleToggleFavorite(icon)}
+                  />
               ))}
               </div>
             )}

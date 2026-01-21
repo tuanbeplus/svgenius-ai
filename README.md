@@ -1,16 +1,14 @@
 # SVGenius AI ✨
 
-**Generate professional, production-ready SVG icons instantly using Google's Gemini AI.**
+**Generate professional, production-ready static and animated SVG icons instantly using Google's Gemini AI.**
 
 Stop searching through endless icon libraries. Just describe what you need, customize the style, and let AI craft perfect vector graphics for your projects.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/svgenius-ai)
 
 ---
 
 ## Features
 
-- **Lightning Fast Generation** - Get custom SVG icons in seconds
+- **Lightning Fast Generation** - Get custom static or animated SVG icons in seconds
 - **Fully Customizable** - Choose from multiple styles (Regular, Solid, Light, Duotone)
 - **Precise Control** - Customize size, color, and style to match your design system
 - **Clean SVG Code** - Semantic, optimized SVG XML ready for React, Vue, or HTML
@@ -63,41 +61,7 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 
 ---
 
-## Deploy to Vercel
-
-### Option 1: Deploy with One Click
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/svgenius-ai)
-
-### Option 2: Deploy via CLI
-
-1. **Install Vercel CLI**
-
-   ```bash
-   npm install -g vercel
-   ```
-
-2. **Login to Vercel**
-
-   ```bash
-   vercel login
-   ```
-
-3. **Deploy**
-
-   ```bash
-   vercel
-   ```
-
-4. **Add Environment Variable**
-
-   After deployment, add your Gemini API key:
-   - Go to your Vercel project dashboard
-   - Navigate to **Settings** → **Environment Variables**
-   - Add: `VITE_API_KEY` = `your_gemini_api_key_here`
-   - Redeploy (or it will auto-deploy on next push)
-
-### Option 3: Deploy via GitHub
+## Deploy to Vercel via GitHub
 
 1. **Push to GitHub**
 

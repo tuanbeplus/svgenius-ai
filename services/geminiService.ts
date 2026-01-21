@@ -32,17 +32,15 @@ export const generateIcons = async (settings: IconSettings): Promise<Array<{ nam
   const model = "gemini-3-flash-preview";
   
   const prompt = `
-    Generate the single best, high-quality SVG icon based on the following requirements:
-    Description/Topic: "${settings.prompt}"
-    Style: ${settings.style} (e.g., FontAwesome ${settings.style} style)
+    You are an expert SVG icon designer. Generate ONE optimized SVG icon for: "${settings.prompt}"
+    Style: ${settings.style}
     Color: ${settings.color}
-    Size attributes: width="${settings.size}" height="${settings.size}"
+    Size: ${settings.size}x${settings.size}
     Requirements:
-    1. The output must be raw SVG XML string.
-    2. Ensure the 'viewBox' is set correctly (usually 0 0 24 24 or similar).
-    3. Respect the requested color in the 'fill' or 'stroke' attributes depending on the style.
-    4. Provide the most visually appealing and professional interpretation of the prompt.
-    5. Clean, semantic SVG code.
+    - Output semantic, clean, and optimized SVG XML.
+    - Use viewBox="0 0 24 24" (unless specific dimensions require otherwise).
+    - Ensure paths are closed and efficient.
+    - NO markdown formatting.
   `;
 
   try {

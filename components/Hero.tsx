@@ -20,7 +20,7 @@ const Hero: React.FC = () => {
             </h1>
             
             <p className="max-w-2xl mx-auto text-base md:text-lg text-slate-400 leading-relaxed">
-                Generate professional, production-ready SVG icons instantly. 
+                Generate professional, production-ready SVG icons—including animated ones—instantly. 
                 Just describe what you need, customize the style, and let AI handle the pixels.
             </p>
         </div>

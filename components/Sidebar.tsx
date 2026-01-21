@@ -63,7 +63,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
         </div>
         <textarea
           className="w-full h-24 bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
-          placeholder="e.g. A futuristic rocket ship launching..."
+          placeholder="e.g. A circle loading animation icon..."
           value={settings.prompt}
           onChange={(e) => handleChange('prompt', e.target.value)}
         />
