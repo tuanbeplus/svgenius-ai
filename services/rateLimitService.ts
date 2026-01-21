@@ -4,7 +4,8 @@ interface RateLimitData {
 }
 
 const STORAGE_KEY = 'svgenius_rate_limit';
-export const DAILY_LIMIT = 10;
+// Read limit from env (user typo supported: REQUEST), default to 10
+export const DAILY_LIMIT = Number(import.meta.env.VITE_REQUEST_DAILY_LIMIT) || 10;
 
 /**
  * Get the current date in YYYY-MM-DD format
