@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { GeneratedIcon } from '../types';
+import { GeneratedIcon } from '../../types/icon';
 import { Copy, Check, Download, Bookmark } from 'lucide-react';
 import Editor from 'react-simple-code-editor';
 import { highlight, languages } from 'prismjs';
@@ -148,7 +148,7 @@ const IconCard: React.FC<IconCardProps> = ({ icon, onUpdate, isFavorite, onToggl
         <div className="absolute top-0 right-0 p-2 z-10 opacity-0 group-hover/code:opacity-100 transition-opacity pointer-events-none">
             <span className="text-[10px] text-slate-500 bg-slate-900 px-2 py-1 rounded border border-slate-800">Editable</span>
         </div>
-        <div className="font-mono text-sm h-full max-h-[300px] overflow-auto custom-scrollbar rounded bg-[#2e3138] border border-slate-800/50">
+        <div className="font-mono text-sm h-full max-h-[300px] overflow-auto custom-scrollbar rounded bg-slate-900 border border-slate-800/50">
           <Editor
             value={code}
             onValueChange={(newCode) => {

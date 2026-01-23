@@ -12,10 +12,12 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 - **Fully Customizable** - Choose from multiple styles (Regular, Solid, Light, Duotone)
 - **Precise Control** - Customize size, color, and style to match your design system
 - **Clean SVG Code** - Semantic, optimized SVG XML ready for React, Vue, or HTML
-- **Easy Export** - Download as .svg files or copy code directly
-- **Rate Limiting** - 10 free generations per day (client-side tracking)
-- **Beautiful Dark UI** - Modern, polished interface with smooth animations
+- **Editable SVG Code** - Live code editor with syntax highlighting powered by Prism.js
+- **Easy Export** - Download as .svg files, copy code, or save to favorites
+- **Rate Limiting** - 20 free generations per day (client-side tracking with reset timer)
+- **Beautiful Dark UI** - Modern, polished interface with smooth animations and Lenis smooth scrolling
 - **Fully Responsive** - Works seamlessly on desktop, tablet, and mobile
+- **Analytics & Insights** - Integrated with Vercel Analytics and Speed Insights
 
 ---
 
@@ -57,7 +59,7 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 
 5. **Open your browser**
 
-   Navigate to `http://localhost:5173`
+   Navigate to `http://localhost:3000`
 
 ---
 
@@ -82,10 +84,13 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 ## Tech Stack
 
 - **Framework**: React 19 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS
+- **Build Tool**: Vite 6
+- **Styling**: Tailwind CSS 3.4
 - **AI Model**: Google Gemini 3 Flash Preview
 - **Icons**: Lucide React
+- **Smooth Scrolling**: Lenis
+- **Code Editor**: react-simple-code-editor with Prism.js
+- **Analytics**: Vercel Analytics & Speed Insights
 - **Deployment**: Vercel (recommended)
 
 ---
@@ -94,20 +99,22 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 
 1. **Describe Your Icon**
 
-   Enter a detailed description of the icon you want (e.g., "A futuristic rocket ship launching into space")
+   Enter a detailed description of the icon you want (e.g., "A circle loading animation icon" or "A futuristic rocket ship launching into space")
 
 2. **Customize Settings**
    - **Style**: Regular, Solid, Light, or Duotone
    - **Size**: 16px to 512px
-   - **Color**: Any hex color code
+   - **Color**: Any hex color code (#FFFFFF default)
 
 3. **Generate**
 
    Click the "Generate Icon" button and wait a few seconds
 
-4. **Export**
+4. **Edit & Export**
+   - **Edit**: Modify the SVG code directly in the live editor
    - **Download**: Save as .svg file
    - **Copy**: Copy the SVG code to clipboard
+   - **Save**: Add to favorites for later use
 
 ---
 
@@ -115,19 +122,19 @@ Stop searching through endless icon libraries. Just describe what you need, cust
 
 ### Rate Limiting
 
-The app includes client-side rate limiting (10 requests/day by default). To change this:
+The app includes client-side rate limiting (20 requests/day by default). To change this:
 
-**File**: `services/rateLimitService.ts`
+**File**: `src/services/system/rateLimit.service.ts`
 
 ```typescript
-export const DAILY_LIMIT = 10; // Change this number
+export const DAILY_LIMIT = 20; // Change this number
 ```
 
 ### Gemini Model
 
 To use a different Gemini model:
 
-**File**: `services/geminiService.ts`
+**File**: `src/services/ai/gemini.service.ts`
 
 ```typescript
 const model = "gemini-3-flash-preview"; // Change model here
@@ -139,22 +146,60 @@ const model = "gemini-3-flash-preview"; // Change model here
 
 ```
 svgenius-ai/
-├── components/          # React components
-│   ├── Header.tsx
-│   ├── Hero.tsx
-│   ├── Sidebar.tsx
-│   ├── IconCard.tsx
-│   ├── LandingSections.tsx
-│   └── Footer.tsx
-├── services/           # API and utility services
-│   ├── geminiService.ts
-│   └── rateLimitService.ts
-├── types.ts            # TypeScript type definitions
-├── App.tsx             # Main app component
-├── index.tsx           # App entry point
-├── index.css           # Global styles
-├── tailwind.config.js  # Tailwind configuration
-└── vite.config.ts      # Vite configuration
+├── src/
+│   ├── app/
+│   │   ├── App.tsx              # Main application component
+│   │   └── main.tsx             # Application entry point
+│   │
+│   ├── components/
+│   │   ├── layout/              # Layout components
+│   │   │   ├── Header.tsx       # Navigation header
+│   │   │   ├── Footer.tsx       # Footer with links
+│   │   │   └── Sidebar.tsx      # Generation settings sidebar
+│   │   │
+│   │   ├── marketing/           # Marketing page sections
+│   │   │   ├── Hero.tsx         # Hero section
+│   │   │   ├── Features.tsx     # Features showcase
+│   │   │   ├── About.tsx        # About the project
+│   │   │   ├── Pricing.tsx      # Pricing plans
+│   │   │   └── Donate.tsx       # Donation section with QR
+│   │   │
+│   │   └── ui/                  # Reusable UI components
+│   │       ├── IconCard.tsx     # SVG preview & editor card
+│   │       └── Tooltip.tsx      # Tooltip component
+│   │
+│   ├── features/
+│   │   └── icon-generator/      # Icon generator feature module
+│   │       ├── components/
+│   │       │   ├── Generator.tsx    # Main generator UI
+│   │       │   └── MainLayout.tsx   # App layout wrapper
+│   │       ├── services/        # (Ready for future extraction)
+│   │       └── hooks/           # (Ready for custom hooks)
+│   │
+│   ├── services/
+│   │   ├── ai/
+│   │   │   └── gemini.service.ts    # Gemini AI integration
+│   │   └── system/
+│   │       └── rateLimit.service.ts # Rate limiting logic
+│   │
+│   ├── types/
+│   │   └── icon.ts              # TypeScript type definitions
+│   │
+│   ├── styles/
+│   │   └── index.css            # Global styles & Tailwind
+│   │
+│   └── env.d.ts                 # Environment type definitions
+│
+├── public/                      # Static assets
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── bank-qr.jpg
+│
+├── index.html                   # HTML entry point
+├── tailwind.config.js           # Tailwind configuration
+├── vite.config.ts               # Vite configuration
+├── tsconfig.json                # TypeScript configuration
+└── package.json                 # Dependencies & scripts
 ```
 
 ---
@@ -181,6 +226,7 @@ Custom animations are defined in `tailwind.config.js`:
 
 - `slide-up-fade` - Hero section entrance
 - `flip-in` - Feature cards entrance
+- Smooth scrolling powered by Lenis
 
 ---
 
@@ -190,7 +236,7 @@ Custom animations are defined in `tailwind.config.js`:
 
 - Check your Gemini API key is valid
 - Ensure `VITE_API_KEY` is set in `.env.local`
-- Verify you haven't exceeded the rate limit
+- Verify you haven't exceeded the rate limit (20/day)
 - Check browser console for errors
 
 ### Rate limit not working?
@@ -202,6 +248,20 @@ Rate limiting uses `localStorage`. Users can bypass by:
 - Different browsers
 
 For production, implement server-side rate limiting with a backend.
+
+### Build errors after restructure?
+
+- Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
+- Clear build cache: `rm -rf dist`
+- Verify all import paths use the new `src/` structure
+
+---
+
+## Scripts
+
+- `npm run dev` - Start development server on port 3000
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
 
 ---
 
@@ -216,7 +276,8 @@ This project is open source and available under the [MIT License](LICENSE).
 - **Google Gemini** - For the powerful AI model
 - **Lucide** - For the beautiful icon set
 - **Tailwind CSS** - For the utility-first CSS framework
-- **Vercel** - For seamless deployment
+- **Vercel** - For seamless deployment and analytics
+- **Lenis** - For buttery smooth scrolling
 
 ---
 
@@ -239,4 +300,4 @@ If this tool saved you time or helped you build something amazing, consider:
 
 ---
 
-Made by Tuan Nguyen
+Made with ❤️ by Tuan Nguyen

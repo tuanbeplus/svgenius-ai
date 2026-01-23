@@ -1,9 +1,9 @@
 import React from 'react';
-import Sidebar from './Sidebar';
-import IconCard from './IconCard';
+import Sidebar from '../../../components/layout/Sidebar';
+import IconCard from '../../../components/ui/IconCard';
 import { Layers } from 'lucide-react';
-import { IconSettings, GeneratedIcon } from '../types';
-import { DAILY_LIMIT } from '../services/rateLimitService';
+import { IconSettings, GeneratedIcon } from '../../../types/icon';
+import { DAILY_LIMIT } from '../../../services/system/rateLimit.service';
 
 interface GeneratorProps {
   settings: IconSettings;

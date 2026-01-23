@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import MainLayout from './components/MainLayout';
-import Hero from './components/Hero';
-import Generator from './components/Generator';
-import { IconSettings, IconStyle, GeneratedIcon } from './types';
-import { generateIcons } from './services/geminiService';
-import { checkRateLimit, incrementUsage, getRemainingRequests, getTimeUntilReset, DAILY_LIMIT } from './services/rateLimitService';
+import MainLayout from '../features/icon-generator/components/MainLayout';
+import Hero from '../components/marketing/Hero';
+import Generator from '../features/icon-generator/components/Generator';
+import { IconSettings, IconStyle, GeneratedIcon } from '../types/icon';
+import { generateIcons } from '../services/ai/gemini.service';
+import { checkRateLimit, incrementUsage, getRemainingRequests, getTimeUntilReset, DAILY_LIMIT } from '../services/system/rateLimit.service';
 import Lenis from 'lenis';
-import Features from './components/Features';
-import About from './components/About';
-import Pricing from './components/Pricing';
-import Donate from './components/Donate';
+import Features from '../components/marketing/Features';
+import About from '../components/marketing/About';
+import Pricing from '../components/marketing/Pricing';
+import Donate from '../components/marketing/Donate';
 
 const App: React.FC = () => {
   const [settings, setSettings] = useState<IconSettings>({
@@ -137,8 +137,8 @@ const App: React.FC = () => {
         onToggleFavorite={handleToggleFavorite}
       />
       <Features />
-      <About />
       <Pricing />
+      <About />
       <Donate />
     </MainLayout>
   );

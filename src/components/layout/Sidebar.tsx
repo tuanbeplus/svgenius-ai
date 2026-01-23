@@ -1,7 +1,7 @@
 import React from 'react';
-import { IconSettings, IconStyle } from '../types';
+import { IconSettings, IconStyle } from '../../types/icon';
 import { Settings2, Type, Palette, Scaling, Wand2, Minus, Plus, Info } from 'lucide-react';
-import Tooltip from './Tooltip';
+import Tooltip from '../ui/Tooltip';
 
 interface SidebarProps {
   settings: IconSettings;

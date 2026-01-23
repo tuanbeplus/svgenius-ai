@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type, Schema } from "@google/genai";
-import { IconSettings } from "../types";
+import { IconSettings } from "../../types/icon";
 
 const apiKey = import.meta.env.VITE_API_KEY;
 
