@@ -39,6 +39,7 @@ export const generateIcons = async (settings: IconSettings): Promise<Array<{ nam
     Requirements:
     - Output semantic, clean, and optimized SVG XML.
     - Use viewBox="0 0 24 24" (unless specific dimensions require otherwise).
+    - Must include width="${settings.size}" and height="${settings.size}".
     - Ensure paths are closed and efficient.
     - NO markdown formatting.
   `;
