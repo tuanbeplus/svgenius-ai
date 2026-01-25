@@ -1,6 +1,6 @@
 import React from 'react';
 import { IconSettings, IconStyle } from '../../types/icon';
-import { Settings2, Type, Palette, Scaling, Wand2, Minus, Plus, Info } from 'lucide-react';
+import { Settings2, Type, Palette, Scaling, Wand2, Minus, Plus, Info, Layers } from 'lucide-react';
 import Tooltip from '../ui/Tooltip';
 
 interface SidebarProps {
@@ -155,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
                 type="number"
                 value={settings.size}
                 onChange={(e) => handleChange('size', parseInt(e.target.value) || 16)}
-                className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-blue-500 transition-colors appearance-none"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-blue-500 transition-colors appearance-none"
             />
            </Tooltip>
            
@@ -169,6 +169,34 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
            </Tooltip>
          </div>
       </div>
+
+       {/* Number of Results */}
+       <div className="space-y-3">
+         <div className="flex items-center gap-2">
+             <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
+             <Layers className="w-4 h-4 text-slate-500" />
+             Number of Results
+             </label>
+             <Tooltip content="Choose how many variations to generate sequentially.">
+                 <Info className="w-3.5 h-3.5 text-slate-500 cursor-help" />
+             </Tooltip>
+         </div>
+         <div className="flex bg-slate-950 p-1 rounded-lg border border-slate-800">
+           {[1, 2, 3, 4].map((num) => (
+             <button
+               key={num}
+               onClick={() => handleChange('count', num)}
+               className={`flex-1 py-1.5 border text-sm font-medium rounded-md transition-all duration-200 ${
+                 settings.count === num
+                   ? 'bg-blue-500/10 border-blue-500 text-blue-500 shadow-lg'
+                   : 'text-slate-500 border-slate-800/0 hover:text-slate-300'
+               }`}
+             >
+               {num}
+             </button>
+           ))}
+         </div>
+       </div>
 
       {/* Generate Button */}
       <div className="pt-4">

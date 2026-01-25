@@ -1,10 +1,29 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, CreditCard, Zap, Star, Shield, Coins, Sparkles, Gem, Box } from 'lucide-react';
+import SectionDecoration from '../ui/SectionDecoration';
 
 const Pricing: React.FC = () => {
+  const leftIcons = [
+    { Icon: Shield, size: 28, top: '20%', left: '12%', delay: '0s', color: 'text-blue-500' },
+    { Icon: Coins, size: 24, top: '50%', left: '5%', delay: '2s', color: 'text-slate-500' },
+    { Icon: Gem, size: 32, top: '80%', left: '15%', delay: '1s', color: 'text-indigo-400' },
+    { Icon: ShieldCheck, size: 26, top: '5%', left: '18%', delay: '3.5s', color: 'text-emerald-500' },
+    { Icon: Zap, size: 22, top: '35%', left: '22%', delay: '1.5s', color: 'text-yellow-500' },
+    { Icon: Box, size: 20, top: '70%', left: '8%', delay: '4.5s', color: 'text-slate-600' },
+  ];
+
+  const rightIcons = [
+    { Icon: CreditCard, size: 26, top: '15%', right: '12%', delay: '0.5s', color: 'text-purple-500' },
+    { Icon: Sparkles, size: 32, top: '45%', right: '8%', delay: '2.5s', color: 'text-blue-400' },
+    { Icon: Star, size: 22, top: '75%', right: '15%', delay: '1.2s', color: 'text-yellow-400' },
+    { Icon: Shield, size: 28, top: '25%', right: '20%', delay: '3.8s', color: 'text-blue-600' },
+    { Icon: Gem, size: 24, top: '60%', right: '22%', delay: '1.8s', color: 'text-indigo-500' },
+    { Icon: Zap, size: 20, top: '90%', right: '6%', delay: '5s', color: 'text-yellow-400' },
+  ];
   return (
-    <section id="pricing" className="py-14 md:py-20 border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="pricing" className="py-14 md:py-20 border-b border-slate-800 relative overflow-hidden">
+      <SectionDecoration leftIcons={leftIcons} rightIcons={rightIcons} opacity="opacity-15" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">Pricing</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">

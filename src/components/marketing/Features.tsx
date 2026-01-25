@@ -1,9 +1,28 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Zap, Code2, Sliders, Activity } from 'lucide-react';
+import { Zap, Code2, Sliders, Activity, Cpu, Box, Command, Layers, Shield, MousePointer2, Smartphone, Terminal } from 'lucide-react';
+import SectionDecoration from '../ui/SectionDecoration';
 
 const Features: React.FC = () => {
   const [isCardsVisible, setIsCardsVisible] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
+
+  const leftIcons = [
+    { Icon: Code2, size: 28, top: '15%', left: '8%', delay: '0s', color: 'text-blue-500' },
+    { Icon: Terminal, size: 22, top: '45%', left: '3%', delay: '1.5s', color: 'text-slate-500' },
+    { Icon: Cpu, size: 32, top: '80%', left: '10%', delay: '3s', color: 'text-indigo-400' },
+    { Icon: Box, size: 26, top: '5%', left: '15%', delay: '4s', color: 'text-slate-600' },
+    { Icon: Shield, size: 24, top: '30%', left: '20%', delay: '2s', color: 'text-blue-400' },
+    { Icon: Command, size: 20, top: '65%', left: '18%', delay: '5s', color: 'text-purple-500' },
+  ];
+
+  const rightIcons = [
+    { Icon: MousePointer2, size: 24, top: '10%', right: '10%', delay: '0.5s', color: 'text-purple-500' },
+    { Icon: Smartphone, size: 30, top: '40%', right: '5%', delay: '2.5s', color: 'text-blue-400' },
+    { Icon: Layers, size: 22, top: '75%', right: '12%', delay: '1s', color: 'text-slate-400' },
+    { Icon: Zap, size: 28, top: '25%', right: '18%', delay: '3.5s', color: 'text-yellow-500' },
+    { Icon: Sliders, size: 20, top: '60%', right: '22%', delay: '1.2s', color: 'text-indigo-500' },
+    { Icon: Activity, size: 26, top: '90%', right: '8%', delay: '4.5s', color: 'text-orange-400' },
+  ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -29,8 +48,9 @@ const Features: React.FC = () => {
   }, []);
 
   return (
-    <section id="features" className="py-14 md:py-20 border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="features" className="py-14 md:py-20 border-b border-slate-800 relative overflow-hidden">
+      <SectionDecoration leftIcons={leftIcons} rightIcons={rightIcons} opacity="opacity-15" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">Why use SVGenius?</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">

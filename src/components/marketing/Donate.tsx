@@ -1,13 +1,33 @@
 import React, { useState } from 'react';
-import { Heart, QrCode, CreditCard, X } from 'lucide-react';
+import { Heart, QrCode, CreditCard, X, Star, Sparkles, Coffee, Gift, Smile, HandHeart } from 'lucide-react';
+import SectionDecoration from '../ui/SectionDecoration';
 
 const Donate: React.FC = () => {
   const [showMomoQr, setShowMomoQr] = useState(false);
 
+  const leftIcons = [
+    { Icon: Coffee, size: 28, top: '15%', left: '12%', delay: '0s', color: 'text-orange-500' },
+    { Icon: Heart, size: 22, top: '45%', left: '8%', delay: '1.5s', color: 'text-pink-500' },
+    { Icon: Star, size: 26, top: '75%', left: '15%', delay: '3s', color: 'text-yellow-400' },
+    { Icon: Sparkles, size: 20, top: '10%', left: '20%', delay: '0.5s', color: 'text-blue-400' },
+    { Icon: Gift, size: 24, top: '35%', left: '4%', delay: '2s', color: 'text-purple-400' },
+    { Icon: Smile, size: 22, top: '65%', left: '22%', delay: '4s', color: 'text-emerald-400' },
+  ];
+
+  const rightIcons = [
+    { Icon: Gift, size: 30, top: '20%', right: '10%', delay: '0.8s', color: 'text-purple-400' },
+    { Icon: Sparkles, size: 24, top: '50%', right: '15%', delay: '2.5s', color: 'text-blue-400' },
+    { Icon: Heart, size: 28, top: '80%', right: '8%', delay: '1.2s', color: 'text-pink-500' },
+    { Icon: Coffee, size: 22, top: '10%', right: '18%', delay: '3.5s', color: 'text-orange-500' },
+    { Icon: Star, size: 26, top: '40%', right: '5%', delay: '1.8s', color: 'text-yellow-400' },
+    { Icon: HandHeart, size: 24, top: '70%', right: '12%', delay: '5s', color: 'text-indigo-400' },
+  ];
+
   return (
     <>
-      <section id="donate" className="py-14 md:py-20 relative">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section id="donate" className="py-14 md:py-20 relative overflow-hidden">
+        <SectionDecoration leftIcons={leftIcons} rightIcons={rightIcons} opacity="opacity-15" />
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-10 rounded-3xl shadow-2xl relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500"></div>
             

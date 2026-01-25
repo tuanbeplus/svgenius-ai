@@ -24,7 +24,7 @@ const iconSchema: Schema = {
   required: ["name", "svgContent"],
 };
 
-export const generateIcons = async (settings: IconSettings): Promise<Array<{ name: string; svgContent: string }>> => {
+export const generateIcons = async (settings: IconSettings, variationIndex: number = 0): Promise<Array<{ name: string; svgContent: string }>> => {
   if (!apiKey) {
     throw new Error("API Key is missing. Please set the API_KEY environment variable.");
   }
@@ -32,10 +32,13 @@ export const generateIcons = async (settings: IconSettings): Promise<Array<{ nam
   const model = "gemini-3-flash-preview";
   
   const prompt = `
-    You are an expert SVG icon designer. Generate ONE optimized SVG icon for: "${settings.prompt}"
+    You are an expert SVG icon designer. Generate ONE optimized, unique SVG icon for: "${settings.prompt}"
     Style: ${settings.style}
     Color: ${settings.color}
     Size: ${settings.size}x${settings.size}
+
+    ${variationIndex > 0 ? `This is variation #${variationIndex + 1}. Ensure this design is conceptually and visually DISTINCT from other variations. Try a different composition, perspective, or creative interpretation while staying true to the prompt.` : ''}
+
     Requirements:
     - Output semantic, clean, and optimized SVG XML.
     - Use viewBox="0 0 24 24" (unless specific dimensions require otherwise).
@@ -54,8 +57,8 @@ export const generateIcons = async (settings: IconSettings): Promise<Array<{ nam
           type: Type.ARRAY,
           items: iconSchema,
         },
-        // Lower temperature for more precise/best adherence
-        temperature: 0.4, 
+        // Slightly higher temperature for more variety between variations
+        temperature: 0.5, 
       },
     });
 

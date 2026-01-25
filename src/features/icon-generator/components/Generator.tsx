@@ -83,18 +83,9 @@ const Generator: React.FC<GeneratorProps> = ({
             </div>
           )}
 
-          {/* Loading Skeleton */}
-          {isGenerating && (
-            <div className="bg-slate-900 rounded-xl border border-slate-800 p-8 flex flex-col gap-4 animate-pulse h-[420px]">
-              <div className="flex-1 bg-slate-800/50 rounded-lg w-full"></div>
-              <div className="h-6 bg-slate-800/50 rounded w-1/4"></div>
-              <div className="h-32 bg-slate-800/50 rounded w-full"></div>
-            </div>
-          )}
-
-          {/* Results List */}
-          {!isGenerating && results.length > 0 && (
-            <div className="flex flex-col gap-6">
+          {/* Results Area */}
+          {(results.length > 0 || isGenerating) && (
+            <div className={`grid gap-6 mb-6 ${ (results.length > 1 || (isGenerating && settings.count > 1)) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
               {results.map((icon) => (
                 <IconCard 
                   key={icon.id} 
@@ -103,6 +94,15 @@ const Generator: React.FC<GeneratorProps> = ({
                   isFavorite={favorites.some(fav => fav.svgContent === icon.svgContent)}
                   onToggleFavorite={() => onToggleFavorite(icon)}
                 />
+              ))}
+              
+              {/* Loading Skeletons inside the grid */}
+              {isGenerating && Array.from({ length: Math.max(0, settings.count - results.length) }).map((_, i) => (
+                <div key={`skeleton-${i}`} className="bg-slate-900 rounded-xl border border-slate-800 p-8 flex flex-col gap-4 animate-pulse h-[420px]">
+                  <div className="flex-1 bg-slate-800/50 rounded-lg w-full"></div>
+                  <div className="h-6 bg-slate-800/50 rounded w-1/4"></div>
+                  <div className="h-32 bg-slate-800/50 rounded w-full"></div>
+                </div>
               ))}
             </div>
           )}

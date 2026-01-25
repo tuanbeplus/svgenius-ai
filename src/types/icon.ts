@@ -10,6 +10,7 @@ export interface IconSettings {
   style: IconStyle;
   size: number;
   color: string;
+  count: number;
 }
 
 export interface GeneratedIcon {

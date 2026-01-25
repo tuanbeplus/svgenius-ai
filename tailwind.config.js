@@ -32,10 +32,20 @@ export default {
                         transform: 'perspective(1000px) rotateY(0deg)',
                     },
                 },
+                float: {
+                    '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                    '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+                },
+                pulseSubtle: {
+                    '0%, 100%': { opacity: '0.2', transform: 'scale(1)' },
+                    '50%': { opacity: '0.5', transform: 'scale(1.1)' },
+                },
             },
             animation: {
-                'slide-up-fade': 'slideUpFade 0.6s ease',
-                'flip-in': 'flipIn 0.8s ease',
+                'slide-up-fade': 'slideUpFade 0.6s ease both',
+                'flip-in': 'flipIn 0.8s ease both',
+                'float': 'float 6s ease-in-out infinite',
+                'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
             },
         },
     },

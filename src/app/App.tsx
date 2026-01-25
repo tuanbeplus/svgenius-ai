@@ -7,6 +7,7 @@ import { generateIcons } from '../services/ai/gemini.service';
 import { checkRateLimit, incrementUsage, getRemainingRequests, getTimeUntilReset, DAILY_LIMIT } from '../services/system/rateLimit.service';
 import Lenis from 'lenis';
 import Features from '../components/marketing/Features';
+import IconShowcase from '../components/marketing/IconShowcase';
 import About from '../components/marketing/About';
 import Pricing from '../components/marketing/Pricing';
 import Donate from '../components/marketing/Donate';
@@ -17,6 +18,7 @@ const App: React.FC = () => {
     style: IconStyle.REGULAR,
     size: 48,
     color: '#FFFFFF', 
+    count: 1,
   });
 
   const [results, setResults] = useState<GeneratedIcon[]>(() => {
@@ -104,12 +106,16 @@ const App: React.FC = () => {
     setResults([]); 
 
     try {
-      const icons = await generateIcons(settings);
-      const iconsWithIds = icons.map((icon, index) => ({
-        ...icon,
-        id: `${Date.now()}-${index}`
-      }));
-      setResults(iconsWithIds);
+      // Sequential generation to show results as they come in
+      for (let i = 0; i < settings.count; i++) {
+        const icons = await generateIcons(settings, i);
+        const iconsWithIds = icons.map((icon, index) => ({
+          ...icon,
+          id: `${Date.now()}-${i}-${index}`
+        }));
+        
+        setResults(prev => [...prev, ...iconsWithIds]);
+      }
       
       incrementUsage();
       setRemainingRequests(getRemainingRequests());
@@ -136,6 +142,7 @@ const App: React.FC = () => {
         onUpdateIcon={handleUpdateIcon}
         onToggleFavorite={handleToggleFavorite}
       />
+      <IconShowcase />
       <Features />
       <Pricing />
       <About />
