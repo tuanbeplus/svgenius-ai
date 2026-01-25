@@ -127,9 +127,9 @@ const SHOWCASE_ICONS = [
 
 const IconShowcase: React.FC = () => {
   return (
-    <section id="showcase" className="py-20 bg-slate-950 border-b border-slate-800 overflow-hidden relative">
+    <section id="showcase" className="py-12 lg:py-20 bg-slate-950 border-b border-slate-800 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-8 lg:mb-16 space-y-4">
           <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
             See what SVGenius can do
           </h2>
@@ -190,7 +190,7 @@ const IconShowcase: React.FC = () => {
                 </div>
                 <a 
                   href="#generate" 
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold py-2 px-6 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2 px-6 rounded-lg transition-colors"
                 >
                   Generate Now
                 </a>
@@ -207,10 +207,10 @@ const IconShowcase: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-8 text-center pb-2">
+        <div className="mt-4 lg:mt-8 text-center pb-2">
            <a 
               href="#generate" 
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-4 px-10 rounded-2xl shadow-lg shadow-blue-900/20 transition-all duration-300 active:scale-[0.98] group"
+              className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold py-4 px-10 rounded-2xl shadow-lg shadow-blue-900/20 transition-all duration-300 active:scale-[0.98] group"
             >
               <span>Generate Your Icons</span>
               <ChevronRight className="w-6 h-6 transition-transform" />

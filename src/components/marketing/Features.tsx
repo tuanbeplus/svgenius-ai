@@ -51,7 +51,7 @@ const Features: React.FC = () => {
     <section id="features" className="py-14 md:py-20 border-b border-slate-800 relative overflow-hidden">
       <SectionDecoration leftIcons={leftIcons} rightIcons={rightIcons} opacity="opacity-15" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 lg:mb-16">
           <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">Why use SVGenius?</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
             We combine advanced AI models with precision vector tuning to give you static and animated assets that are ready for production use immediately.

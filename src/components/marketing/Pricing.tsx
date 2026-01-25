@@ -24,7 +24,7 @@ const Pricing: React.FC = () => {
     <section id="pricing" className="py-14 md:py-20 border-b border-slate-800 relative overflow-hidden">
       <SectionDecoration leftIcons={leftIcons} rightIcons={rightIcons} opacity="opacity-15" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-8 lg:mb-16">
           <h2 className="text-2xl md:text-4xl font-bold text-white mb-4">Pricing</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
             Start for free, upgrade for power. No hidden fees.

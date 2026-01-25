@@ -41,7 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
   };
 
   return (
-    <aside className="w-full rounded-lg lg:w-80 flex-shrink-0 bg-slate-900 border border-slate-800 h-fit lg:sticky lg:top-24 overflow-y-visible p-6 space-y-8 z-20">
+    <aside className="w-full rounded-lg lg:w-80 flex-shrink-0 bg-slate-900 border border-slate-800 h-fit lg:top-24 overflow-y-visible p-6 space-y-8 z-20">
       
       <div>
         <h2 className="text-lg font-semibold text-white mb-1 flex items-center gap-2">
@@ -62,7 +62,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
             </Tooltip>
         </div>
         <textarea
-          className="w-full h-24 bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
+          className="w-full h-24 bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none font-sans"
           placeholder="e.g. A circle loading animation icon..."
           value={settings.prompt}
           onChange={(e) => handleChange('prompt', e.target.value)}
@@ -124,7 +124,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
             value={settings.color}
             onChange={(e) => handleChange('color', e.target.value)}
             placeholder="#HEX"
-            className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors uppercase"
+            className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base text-white focus:outline-none focus:border-blue-500 transition-colors uppercase"
           />
         </div>
       </div>

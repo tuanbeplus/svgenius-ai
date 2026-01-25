@@ -77,7 +77,7 @@ const Hero: React.FC = () => {
                 <span>Built for Developers & Designers</span>
             </div>
             
-            <h1 className="!leading-[1.2] text-4xl lg:text-7xl font-bold tracking-tight text-white mb-6">
+            <h1 className="!leading-[1.2] text-4xl lg:text-5xl xl:text-7xl font-bold tracking-tight text-white mb-6">
                 Design Icons at the <br className="hidden md:block" />
                 <span className="bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-500 text-transparent bg-clip-text">Speed of Thought</span>
             </h1>
@@ -90,7 +90,7 @@ const Hero: React.FC = () => {
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a 
                 href="#generate" 
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-8 rounded-xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3.5 px-8 rounded-xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.98]"
               >
                 <span>Start Generating</span>
                 <Sparkles size={18} />
