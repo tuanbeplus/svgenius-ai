@@ -41,8 +41,8 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
   };
 
   return (
-    <aside className="w-full rounded-lg lg:w-80 flex-shrink-0 bg-slate-900 border border-slate-800 h-fit lg:top-24 overflow-y-visible p-6 space-y-8 z-20">
-      
+    <aside className="w-full rounded-lg flex-shrink-0 bg-slate-900 border border-slate-800 h-fit lg:top-24 overflow-y-visible p-5 space-y-8 z-20">
+
       <div>
         <h2 className="text-lg font-semibold text-white mb-1 flex items-center gap-2">
           <Settings2 className="w-5 h-5 text-blue-400" />
@@ -52,7 +52,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
       </div>
 
       {/* Prompt Input */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         <div className="flex items-center gap-2">
             <label className="block text-sm font-medium text-slate-300">
             Name & Description
@@ -70,7 +70,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
       </div>
 
       {/* Style Selection */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
             <Type className="w-4 h-4 text-slate-500" />
@@ -80,12 +80,12 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
                 <Info className="w-3.5 h-3.5 text-slate-500 cursor-help" />
             </Tooltip>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           {Object.values(IconStyle).map((style) => (
             <button
               key={style}
               onClick={() => handleChange('style', style)}
-              className={`w-full px-3 py-2 text-sm rounded-md border transition-all duration-200 ${
+              className={`w-full px-2 py-2 text-xs rounded-md border transition-all duration-200 ${
                   settings.style === style
                   ? 'bg-blue-500/10 border-blue-500 text-blue-400'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-600'
@@ -98,7 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
       </div>
 
       {/* Color Picker */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         <div className="flex items-center gap-2">
             <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
             <Palette className="w-4 h-4 text-slate-500" />
@@ -124,13 +124,13 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
             value={settings.color}
             onChange={(e) => handleChange('color', e.target.value)}
             placeholder="#HEX"
-            className="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-base text-white focus:outline-none focus:border-blue-500 transition-colors uppercase"
+            className=" bg-slate-950 border border-slate-700 rounded-lg px-2 py-2 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors uppercase"
           />
         </div>
       </div>
 
       {/* Size Input */}
-      <div className="space-y-3">
+      <div className="space-y-2">
          <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
@@ -155,7 +155,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
                 type="number"
                 value={settings.size}
                 onChange={(e) => handleChange('size', parseInt(e.target.value) || 16)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-blue-500 transition-colors appearance-none"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white text-center focus:outline-none focus:border-blue-500 transition-colors appearance-none"
             />
            </Tooltip>
            
@@ -171,7 +171,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
       </div>
 
        {/* Number of Results */}
-       <div className="space-y-3">
+       <div className="space-y-2">
          <div className="flex items-center gap-2">
              <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
              <Layers className="w-4 h-4 text-slate-500" />
@@ -186,10 +186,10 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
              <button
                key={num}
                onClick={() => handleChange('count', num)}
-               className={`flex-1 py-1.5 border text-sm font-medium rounded-md transition-all duration-200 ${
+               className={`flex-1 py-2 border text-xs font-medium rounded-md transition-all duration-200 ${
                  settings.count === num
                    ? 'bg-blue-500/10 border-blue-500 text-blue-500 shadow-lg'
-                   : 'text-slate-500 border-slate-800/0 hover:text-slate-300'
+                   : 'text-slate-500 border-slate-600/0 hover:border-slate-600 hover:text-slate-300'
                }`}
              >
                {num}
@@ -199,7 +199,7 @@ const Sidebar: React.FC<SidebarProps> = ({ settings, setSettings, onGenerate, is
        </div>
 
       {/* Generate Button */}
-      <div className="pt-4">
+      <div className="pt-2">
         <button
           onClick={onGenerate}
           disabled={isGenerating || !settings.prompt.trim()}
