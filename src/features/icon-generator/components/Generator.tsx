@@ -34,7 +34,7 @@ const Generator: React.FC<GeneratorProps> = ({
     <section id="generate" className="w-full bg-slate-950 border-b border-slate-800">
       <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-8 p-4 sm:p-6 lg:p-8">
         {/* Left Sidebar */}
-        <div className="w-full lg:w-96 flex-shrink-0">
+        <div className="w-full lg:w-[340px] flex-shrink-0">
           <Sidebar 
             settings={settings}
             setSettings={setSettings}
