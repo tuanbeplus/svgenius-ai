@@ -31,7 +31,7 @@ const Generator: React.FC<GeneratorProps> = ({
   onToggleFavorite
 }) => {
   return (
-    <section id="generate" className="w-full bg-slate-950 border-b border-slate-800">
+    <section id="generate" className="w-full bg-slate-900/20 border-b border-slate-800">
       <div className="max-w-7xl mx-auto w-full flex flex-col lg:flex-row gap-8 p-4 sm:p-6 lg:p-8">
         {/* Left Sidebar */}
         <div className="w-full lg:w-[340px] flex-shrink-0">
@@ -101,7 +101,7 @@ const Generator: React.FC<GeneratorProps> = ({
                 <div key={`skeleton-${i}`} className="bg-slate-900 rounded-xl border border-slate-800 p-8 flex flex-col gap-4 animate-pulse h-[420px]">
                   <div className="flex-1 bg-slate-800/50 rounded-lg w-full"></div>
                   <div className="h-6 bg-slate-800/50 rounded w-1/4"></div>
-                  <div className="h-32 bg-slate-800/50 rounded w-full"></div>
+                  <div className="h-40 bg-slate-800/50 rounded w-full"></div>
                 </div>
               ))}
             </div>
